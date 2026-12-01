@@ -1,0 +1,7 @@
+# Code style for the project: PEP 8 with 79-character lines.
+# Run `ruff format <file>` and `ruff check <file>` before committing.
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP"]

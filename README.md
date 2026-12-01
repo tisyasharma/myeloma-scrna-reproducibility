@@ -25,7 +25,7 @@ The download script checks the SHA-256 of `adata.h5ad`. If it reports a mismatch
 |---|---|
 | `notebooks/00_preprocessing.ipynb` | Builds `data/processed/adata.h5ad` from the GEO files. **Run once by the preprocessing owner; everyone else downloads the released file.** |
 | `notebooks/fig*/` | One notebook per assigned set of panels |
-| `resources/` | Gene annotation (Ensembl 84, the reference behind Cell Ranger GRCh38-1.2.0) and the Ig-locus gene list used for gene exclusion |
+| `resources/` | Gene annotation (Ensembl 84, the reference behind Cell Ranger GRCh38-1.2.0) and the Ig-locus gene list used for gene exclusion, built by `scripts/build_gene_resources.py` |
 | `results/` | Exported figures and tables, organized by figure |
 | `docs/` | Proposal, individual write-ups, presentation |
 
@@ -40,7 +40,8 @@ Every figure notebook starts from the same file, so PCA, the neighbor graph, UMA
 
 ```python
 import scanpy as sc
-adata = sc.read_h5ad("../../data/processed/adata.h5ad")   # from notebooks/fig*/
+
+adata = sc.read_h5ad("../../data/processed/adata.h5ad")  # from notebooks/fig*/
 ```
 
 | Key | Contents |
@@ -86,6 +87,7 @@ Preprocessing follows the paper's Methods, cross-checked against the authors' no
 2. Put your notebook at the path in the table above. If you already started locally, copy it in.
 3. Load the shared object with `sc.read_h5ad("../../data/processed/adata.h5ad")`. Do not redo preprocessing or point to an absolute path.
 4. Save output figures to `results/figures/<fig>/`.
-5. Commit, push your branch, and open a pull request into `main`.
+5. Run `ruff format` and `ruff check` on your notebook (PEP 8, settings in `pyproject.toml`).
+6. Commit, push your branch, and open a pull request into `main`.
 
 Never commit data files. The `.gitignore` already excludes them, so don't force-add them.
