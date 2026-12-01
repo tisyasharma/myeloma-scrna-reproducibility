@@ -1,0 +1,16 @@
+name: myeloma-repro
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - scanpy
+  - anndata
+  - leidenalg
+  - python-igraph
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - nbstripout

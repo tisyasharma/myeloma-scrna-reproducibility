@@ -1,0 +1,20 @@
+# Data is downloaded locally with scripts/download_data.sh
+data/**
+!data/*/
+!data/*/.gitkeep
+*.h5ad
+
+# Published paper, kept locally for reference only
+docs/reference/
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
