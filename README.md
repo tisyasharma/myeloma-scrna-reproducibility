@@ -33,7 +33,7 @@ The download script checks the SHA-256 of `adata.h5ad`. If it reports a mismatch
 
 ## Shared data object
 
-Every figure notebook starts from the same file, so PCA, the neighbor graph, UMAP and Leiden clusters are identical across figures. **Do not re-run `00_preprocessing.ipynb` to make your own copy.** UMAP and Leiden results can change with package versions and machines. If preprocessing needs to change, tell the group, and a new release (`data-v2`) will replace this one.
+Every figure notebook starts from the same file, so PCA, the neighbor graph, UMAP and Leiden clusters are identical across figures. **Do not re-run `00_preprocessing.ipynb` to make your own copy.** A re-run gives a file with a different checksum even with the pinned versions. Float32 rounding in the normalized values (differences of about 1e-6) varies between runs on different days and machines, and UMAP and Leiden amplify it. In one re-run, Leiden still found 25 clusters, but they agreed with the released labels only at ARI 0.94. If preprocessing needs to change, tell the group, and a new release (`data-v2`) will replace this one.
 
 - Release: `data-v1`, file `adata.h5ad` (~217 MB)
 - SHA-256: `61198b6e2841a637b2da9f2b8047fed5ee97010ffbed462bb233260b7c23e670`
