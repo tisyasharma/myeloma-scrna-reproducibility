@@ -33,15 +33,35 @@ The download script checks the SHA-256 of `adata.h5ad`. If it reports a mismatch
 
 ## Shared data object
 
-Every figure notebook starts from the same file, so PCA, the neighbor graph, UMAP and Leiden clusters are identical across figures. **Do not re-run `00_preprocessing.ipynb` to make your own copy.** A re-run gives a file with a different checksum even with the pinned versions. Float32 rounding in the normalized values (differences of about 1e-6) varies between runs on different days and machines, and UMAP and Leiden amplify it. In one re-run, Leiden still found 25 clusters, but they agreed with the released labels only at ARI 0.94. If preprocessing needs to change, tell the group, and a new release (`data-v2`) will replace this one.
+Every figure notebook starts from the same file, so PCA, the neighbor graph, UMAP and Leiden clusters match across all our figures.
 
 - Release: `data-v1`, file `adata.h5ad` (~217 MB)
 - SHA-256: `61198b6e2841a637b2da9f2b8047fed5ee97010ffbed462bb233260b7c23e670`
 
+**How to use it**
+
+- Get the file with `bash scripts/download_data.sh`. It checks the SHA-256: "checksum OK" means you have the right file. On a mismatch, delete the file and run the script again.
+- Please don't run `00_preprocessing.ipynb` (it stops itself at the first cell). A re-run gives a slightly different file even with the pinned versions: float32 rounding in the normalized values (about 1e-6) varies between days and machines, and UMAP and Leiden amplify it. In one re-run, Leiden still found 25 clusters, but they matched the released labels only at ARI 0.94.
+- Don't save over `data/processed/adata.h5ad`. Save changed versions in your `results/` folder under a new name.
+- The data are already normalized, and the PCA, UMAP and clusters are in the file, so there is no need to redo them on the full dataset. Extra analysis for your own figure (for example, re-clustering one sample) is fine in your notebook.
+- If the preprocessing should change, tell the group, and a new release (`data-v2`) will replace this one.
+
+Start each figure notebook with this cell. It stops if the file isn't the shared one:
+
 ```python
+import hashlib
+
 import scanpy as sc
 
-adata = sc.read_h5ad("../../data/processed/adata.h5ad")  # from notebooks/fig*/
+H5AD = "../../data/processed/adata.h5ad"  # path from notebooks/fig*/
+H5AD_SHA256 = (
+    "61198b6e2841a637b2da9f2b8047fed5ee97010ffbed462bb233260b7c23e670"
+)
+
+with open(H5AD, "rb") as f:
+    if hashlib.file_digest(f, "sha256").hexdigest() != H5AD_SHA256:
+        raise ValueError("Not the shared file; run scripts/download_data.sh")
+adata = sc.read_h5ad(H5AD)
 ```
 
 | Key | Contents |
@@ -85,7 +105,7 @@ Preprocessing follows the paper's Methods, cross-checked against the authors' no
 
 1. Clone the repo and create a branch for your figure: `git checkout -b fig1-ef`
 2. Put your notebook at the path in the table above. If you already started locally, copy it in.
-3. Load the shared object with `sc.read_h5ad("../../data/processed/adata.h5ad")`. Do not redo preprocessing or point to an absolute path.
+3. Start your notebook with the loading cell above. Do not redo the preprocessing or point to an absolute path.
 4. Save output figures to `results/figures/<fig>/`.
 5. Run `ruff format` and `ruff check` on your notebook (PEP 8, settings in `pyproject.toml`).
 6. Commit, push your branch, and open a pull request into `main`.
