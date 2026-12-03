@@ -39,10 +39,18 @@ SHA256="61198b6e2841a637b2da9f2b8047fed5ee97010ffbed462bb233260b7c23e670"
 H5AD="$PROC_DIR/adata.h5ad"
 if [[ ! -f "$H5AD" ]]; then
     echo "Downloading adata.h5ad (release $TAG, ~217 MB)"
+    # The repo is private, so the GitHub CLI (logged in with `gh auth login`)
+    # is the reliable way to download release files.
     if command -v gh >/dev/null 2>&1; then
         gh release download "$TAG" --repo "$REPO" --pattern adata.h5ad --dir "$PROC_DIR"
+    elif curl -fL --retry 3 -o "$H5AD.part" "https://github.com/$REPO/releases/download/$TAG/adata.h5ad"; then
+        mv "$H5AD.part" "$H5AD"
     else
-        curl -fL --retry 3 -o "$H5AD" "https://github.com/$REPO/releases/download/$TAG/adata.h5ad"
+        rm -f "$H5AD.part"
+        echo "Could not download adata.h5ad. Either install the GitHub CLI and run" >&2
+        echo "'gh auth login', or download adata.h5ad from the $TAG release page on" >&2
+        echo "GitHub into data/processed/. Then run this script again." >&2
+        exit 1
     fi
 fi
 if command -v sha256sum >/dev/null 2>&1; then got=$(sha256sum "$H5AD" | cut -d' ' -f1); else got=$(shasum -a 256 "$H5AD" | cut -d' ' -f1); fi

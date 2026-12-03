@@ -8,6 +8,8 @@ Data: [GEO GSE193531](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE1935
 
 ## Setup
 
+The repo is private, so the shared data file downloads through the GitHub CLI. Install it once (`brew install gh` on Mac, `winget install GitHub.cli` on Windows) and run `gh auth login`.
+
 ```bash
 git clone https://github.com/tisyasharma/myeloma-scrna-reproducibility.git
 cd myeloma-scrna-reproducibility
@@ -17,7 +19,7 @@ nbstripout --install          # clears notebook outputs on commit
 bash scripts/download_data.sh # GEO files + supp tables -> data/raw/, shared adata.h5ad -> data/processed/ (Windows: run in Git Bash)
 ```
 
-The download script checks the SHA-256 of `adata.h5ad`. If it reports a mismatch, delete the file and run the script again.
+The download script checks the SHA-256 of `adata.h5ad`. If it reports a mismatch, delete the file and run the script again. If the download itself fails, you can also download `adata.h5ad` from the `data-v1` release page on GitHub into `data/processed/` and run the script to check it.
 
 ## Layout
 
