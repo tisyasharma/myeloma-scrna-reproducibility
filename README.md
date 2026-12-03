@@ -94,12 +94,12 @@ Preprocessing follows the paper's Methods, cross-checked against the authors' no
 
 | Figure | Panels | Owner | Notebook |
 |---|---|---|---|
-| Preprocessing | Download, load, QC check, normalization, shared embedding | Tisya | `notebooks/00_preprocessing.ipynb` |
-| Figure 1 (UMAP) | B, C, D | Aria | `notebooks/fig1_umap/fig1_bcd.ipynb` |
-| Figure 1 (UMAP) | E, F | Tisya | `notebooks/fig1_umap/fig1_ef.ipynb` |
-| Figure 2 | B, D | Hamdan | `notebooks/fig2/fig2_bd.ipynb` |
-| Figure 2 | E, G (tentative) | Nicholas | `notebooks/fig2/fig2_eg.ipynb` |
-| Figure 3 (Signature Analyzer) | | Aswini | `notebooks/fig3_signatures/fig3.ipynb` |
+| Preprocessing | Download, load, QC check, normalization, shared embedding | Aria Agarwal, Tisya Sharma | `notebooks/00_preprocessing.ipynb` |
+| Figure 1 (UMAP) | B, C, D | Aria Agarwal | `notebooks/fig1_umap/fig1_bcd.ipynb` |
+| Figure 1 (UMAP) | E, F | Tisya Sharma | `notebooks/fig1_umap/fig1_ef.ipynb` |
+| Figure 2 | B, D | Hamdan Al-Shahrani | `notebooks/fig2/fig2_bd.ipynb` |
+| Figure 2 | E, G (tentative) | Nicholas Catalano | `notebooks/fig2/fig2_eg.ipynb` |
+| Figure 3 (Signature Analyzer) | | Aswini Patro | `notebooks/fig3_signatures/fig3.ipynb` |
 
 ## Contributing
 
